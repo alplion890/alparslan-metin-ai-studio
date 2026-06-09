@@ -1,0 +1,289 @@
+const WHATSAPP_URL = "#iletisim";
+
+const navItems = [
+  { label: "Hizmetler", href: "#hizmetler" },
+  { label: "Süreç", href: "#surec" },
+  { label: "Fikirler", href: "#fikirler" },
+  { label: "İletişim", href: "#iletisim" },
+];
+
+const services = [
+  {
+    title: "AI ile dijital ürün üretimi",
+    text: "Etsy veya kendi mağazan için wall art, tişört tasarımı, Notion şablonu ve indirilebilir dijital dosya fikirlerini satışa hazır hale getiriyorum.",
+    points: ["Ürün fikri", "Görsel yön", "Dosya yapısı", "Satış metni"],
+  },
+  {
+    title: "Satış odaklı web sitesi yapımı",
+    text: "Web sitesi olmayan işletmeler için hızlı açılan, mobil uyumlu ve net teklif alan landing page veya vitrin sitesi hazırlıyorum.",
+    points: ["Teklif akışı", "Mobil tasarım", "CTA metinleri", "Netlify yayın"],
+  },
+  {
+    title: "Mağaza ve lansman hazırlığı",
+    text: "Ürünün sadece güzel görünmesini değil, doğru açıklama, konumlandırma ve aksiyon çağrısıyla satılabilir olmasını hedefliyorum.",
+    points: ["Ürün açıklaması", "Mockup yönü", "Listeleme dili", "WhatsApp akışı"],
+  },
+];
+
+const processSteps = [
+  {
+    step: "01",
+    title: "Fikri netleştiririz",
+    text: "Ne satmak istediğini, hedef müşteriyi ve kullanılacak platformu kısa bir görüşmeyle belirleriz.",
+  },
+  {
+    step: "02",
+    title: "Ürün veya siteyi üretirim",
+    text: "AI destekli tasarım, metin ve sayfa akışını satış amacına göre hazırlarım.",
+  },
+  {
+    step: "03",
+    title: "Satışa hazır teslim ederim",
+    text: "Dosyalar, mockup yönü, site yayını veya iletişim akışı son kontrollerle teslim edilir.",
+  },
+];
+
+const ideas = [
+  "Minimal wall art setleri",
+  "Custom t-shirt grafik paketleri",
+  "Notion iş takip şablonları",
+  "Etsy ürün açıklamaları",
+  "Küçük işletme landing page",
+  "Instagram bio satış sayfası",
+];
+
+function ArrowIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4">
+      <path
+        d="M5 12h13m-5-5 5 5-5 5"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+      />
+    </svg>
+  );
+}
+
+function SparkIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5">
+      <path
+        d="M12 3.5 13.9 9l5.6 2-5.6 2-1.9 5.5L10.1 13l-5.6-2 5.6-2L12 3.5Z"
+        fill="none"
+        stroke="currentColor"
+        strokeLinejoin="round"
+        strokeWidth="1.8"
+      />
+    </svg>
+  );
+}
+
+function Header() {
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink/90 backdrop-blur-xl">
+      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
+        <a href="#" className="font-display text-lg font-semibold text-bone">
+          Alparslan Metin
+        </a>
+        <div className="hidden items-center gap-8 text-sm text-bone/70 md:flex">
+          {navItems.map((item) => (
+            <a key={item.href} href={item.href} className="transition hover:text-bone">
+              {item.label}
+            </a>
+          ))}
+        </div>
+        <a className="button button-light hidden sm:inline-flex" href={WHATSAPP_URL}>
+          Teklif al
+          <ArrowIcon />
+        </a>
+      </nav>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="relative overflow-hidden bg-ink pt-28 text-bone sm:pt-32">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(15,118,110,0.34),transparent_34%),linear-gradient(120deg,rgba(215,154,54,0.16),transparent_38%)]" />
+      <div className="hero-grid">
+        <div className="min-w-0 max-w-3xl">
+          <h1 className="hero-title font-display font-semibold tracking-normal text-bone">
+            Dijital ürününü ve satış siteni AI ile hazır hale getirelim.
+          </h1>
+          <p className="hero-copy mt-7 text-lg leading-8 text-bone/75 sm:text-xl">
+            Etsy, kendi mağazan veya hizmet verdiğin işletmeler için ürün fikrinden
+            görsel yöne, satış metninden web sitesine kadar tek odak: teklif alan,
+            güven veren, satılabilir bir dijital vitrin.
+          </p>
+          <div className="hero-actions mt-9 flex flex-col gap-3 sm:flex-row">
+            <a className="button button-primary" href={WHATSAPP_URL}>
+              WhatsApp&apos;tan teklif al
+              <ArrowIcon />
+            </a>
+            <a className="button button-dark" href="#hizmetler">
+              Hizmetleri gör
+            </a>
+          </div>
+          <div className="hero-offers mt-10 grid gap-4 sm:grid-cols-2">
+            <div className="offer-line">
+              <span>AI ile dijital ürün üretimi</span>
+              <small>Wall art, t-shirt, Notion, Etsy dosyaları</small>
+            </div>
+            <div className="offer-line">
+              <span>Satış odaklı web sitesi yapımı</span>
+              <small>Mobil uyumlu, hızlı, CTA odaklı vitrinler</small>
+            </div>
+          </div>
+        </div>
+        <div className="hero-frame min-w-0">
+          <img
+            src="/assets/hero-collage.png"
+            alt="AI ile oluşturulmuş dijital ürün ve web sitesi mockup kolajı"
+            className="h-full w-full object-cover"
+          />
+        </div>
+      </div>
+      <div className="relative h-10 rounded-t-[2rem] bg-paper" />
+    </section>
+  );
+}
+
+function Services() {
+  return (
+    <section id="hizmetler" className="section bg-paper">
+      <div className="section-heading">
+        <span>Hizmetler</span>
+        <h2>Fikirden satışa giden yolu kısaltan üç net çalışma alanı.</h2>
+      </div>
+      <div className="grid gap-5 lg:grid-cols-3">
+        {services.map((service) => (
+          <article className="service-card" key={service.title}>
+            <div className="mb-8 inline-flex h-11 w-11 items-center justify-center rounded-full bg-sea text-white">
+              <SparkIcon />
+            </div>
+            <h3>{service.title}</h3>
+            <p>{service.text}</p>
+            <div className="mt-8 flex flex-wrap gap-2">
+              {service.points.map((point) => (
+                <span className="tag" key={point}>
+                  {point}
+                </span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Process() {
+  return (
+    <section id="surec" className="section bg-bone">
+      <div className="section-heading">
+        <span>Süreç</span>
+        <h2>Karmaşık briefler yerine hızlı, net ve satışa yakın bir üretim akışı.</h2>
+      </div>
+      <div className="grid gap-4 md:grid-cols-3">
+        {processSteps.map((item) => (
+          <article className="process-card" key={item.step}>
+            <strong>{item.step}</strong>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Ideas() {
+  return (
+    <section id="fikirler" className="section bg-ink text-bone">
+      <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+        <div>
+          <div className="section-heading section-heading-left">
+            <span>Ürün fikirleri</span>
+            <h2>Başlamak için sadece “satılabilir bir fikir” yeterli.</h2>
+          </div>
+          <p className="max-w-xl text-lg leading-8 text-bone/70">
+            Hangi dosyanın üretileceği, nasıl paketleneceği, görsel dilinin ne olacağı
+            ve müşteriye nasıl anlatılacağı birlikte netleşir.
+          </p>
+        </div>
+        <div className="idea-grid">
+          {ideas.map((idea) => (
+            <div className="idea-item" key={idea}>
+              {idea}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WhyMe() {
+  return (
+    <section className="section bg-paper">
+      <div className="why-panel">
+        <div>
+          <div className="section-heading section-heading-left">
+            <span>Neden bu yaklaşım?</span>
+            <h2>Görsel üretmek yetmez; ürünün satılabilir görünmesi gerekir.</h2>
+          </div>
+        </div>
+        <div className="space-y-5 text-base leading-8 text-graphite/75">
+          <p>
+            AI araçlarını sadece hızlı üretim için değil, ürün fikrini konumlandırmak,
+            müşterinin anlayacağı faydayı yazmak ve sayfayı aksiyona bağlamak için
+            kullanıyorum.
+          </p>
+          <p>
+            Sonuç; vitrinde iyi duran, mobilde düzgün açılan ve ziyaretçiye sıradaki
+            adımı net söyleyen bir satış yüzeyi.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  return (
+    <section id="iletisim" className="section bg-bone">
+      <div className="contact-panel">
+        <h2>Bir ürün fikrin veya websitesi ihtiyacın varsa, konuşalım.</h2>
+        <p>
+          WhatsApp numarası eklendiğinde bu buton doğrudan görüşmeye açılacak. Şimdilik
+          tüm çağrılar aynı iletişim noktasına bağlı.
+        </p>
+        <a className="button button-primary" href={WHATSAPP_URL}>
+          WhatsApp&apos;tan teklif al
+          <ArrowIcon />
+        </a>
+      </div>
+    </section>
+  );
+}
+
+function App() {
+  return (
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <Services />
+        <Process />
+        <Ideas />
+        <WhyMe />
+        <Contact />
+      </main>
+    </>
+  );
+}
+
+export default App;

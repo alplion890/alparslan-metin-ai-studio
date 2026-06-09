@@ -1,0 +1,9 @@
+node_modules
+dist
+work
+outputs
+.netlify
+.env
+.env.local
+.DS_Store
+*.tsbuildinfo
