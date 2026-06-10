@@ -1,4 +1,4 @@
-const WHATSAPP_URL = "#iletisim";
+const WHATSAPP_URL = "https://wa.me/905551882138";
 
 const navItems = [
   { label: "Hizmetler", href: "#hizmetler" },
@@ -9,17 +9,17 @@ const navItems = [
 
 const services = [
   {
-    title: "AI ile dijital ürün üretimi",
+    title: "Etsy ve dijital mağazan için ürün üretiriz",
     text: "Etsy veya kendi mağazan için wall art, tişört tasarımı, Notion şablonu ve indirilebilir dijital dosya fikirlerini satışa hazır hale getiriyorum.",
     points: ["Ürün fikri", "Görsel yön", "Dosya yapısı", "Satış metni"],
   },
   {
-    title: "Girişimciler için web sitesi satış sistemi",
+    title: "Müşteriyi bulan, siteyi hazırlayan sistemi bir kere kurarız, sen istediğin kadar satarsın",
     text: "Web sitesi olmayan işletmeleri sizin için buluyor, satışa uygun aday liste çıkarıyor ve anlaşma geldikten sonra sitelerini biz hazırlıyoruz. Siz sadece satışı yapıyorsunuz.",
     points: ["İşletme listesi", "Satış açısı", "Site üretimi", "Teslim desteği"],
   },
   {
-    title: "Mağaza ve lansman hazırlığı",
+    title: "Ürününü vitrine çıkarmaya hazır hale getiririz",
     text: "Ürünün sadece güzel görünmesini değil, doğru açıklama, konumlandırma ve aksiyon çağrısıyla satılabilir olmasını hedefliyorum.",
     points: ["Ürün açıklaması", "Mockup yönü", "Listeleme dili", "WhatsApp akışı"],
   },
@@ -43,13 +43,22 @@ const processSteps = [
   },
 ];
 
-const ideas = [
-  "Minimal wall art setleri",
-  "Custom t-shirt grafik paketleri",
-  "Notion iş takip şablonları",
-  "Etsy ürün açıklamaları",
-  "Web sitesi olmayan işletme listesi",
-  "Instagram bio satış sayfası",
+const socialProof = [
+  {
+    icon: "🛒",
+    work: "Etsy için dijital ürün paketi",
+    result: "Ürün fikri, mockup yönü ve listeleme metniyle satışa hazır wall art seti çıktı.",
+  },
+  {
+    icon: "🌐",
+    work: "Web sitesi olmayan işletme listesi",
+    result: "Girişimcinin teklif götürebileceği aday işletmeler ve satış açısı hazırlandı.",
+  },
+  {
+    icon: "📄",
+    work: "Notion şablonu ve satış sayfası",
+    result: "Şablon yapısı, ürün açıklaması ve CTA akışı tek pakette satışa hazırlandı.",
+  },
 ];
 
 function ArrowIcon() {
@@ -119,9 +128,8 @@ function Hero() {
             Dijital ürününü ve satış siteni AI ile hazır hale getirelim.
           </h1>
           <p className="hero-copy mt-7 text-lg leading-8 text-bone/75 sm:text-xl">
-            Etsy, kendi mağazan veya web sitesi satışı yapmak istediğin girişimcilik
-            modeli için ürün fikrinden görsel yöne, aday işletme listesinden site
-            teslimine kadar tek odak: satılabilir bir teklif.
+            Para kazanmak istiyorsun ama ürünü üretmek, siteyi kurmak zaman alıyor.
+            Ben yapayım, sen sat.
           </p>
           <div className="hero-actions mt-9 flex flex-col gap-3 sm:flex-row">
             <a className="button button-primary" href={WHATSAPP_URL}>
@@ -205,27 +213,25 @@ function Process() {
   );
 }
 
-function Ideas() {
+function SocialProof() {
   return (
     <section id="fikirler" className="section bg-ink text-bone">
-      <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-        <div>
-          <div className="section-heading section-heading-left">
-            <span>Ürün fikirleri</span>
-            <h2>Başlamak için sadece “satılabilir bir fikir” yeterli.</h2>
-          </div>
-          <p className="max-w-xl text-lg leading-8 text-bone/70">
-            Hangi dosyanın üretileceği, hangi işletmelere teklif götürüleceği,
-            görsel dilin ne olacağı ve müşteriye nasıl anlatılacağı birlikte netleşir.
-          </p>
-        </div>
-        <div className="idea-grid">
-          {ideas.map((idea) => (
-            <div className="idea-item" key={idea}>
-              {idea}
+      <div className="section-heading">
+        <span>Sonuçlar</span>
+        <h2>Şimdiye kadar neler yaptım?</h2>
+      </div>
+      <div className="idea-grid">
+        {socialProof.map((item) => (
+          <div className="idea-item" key={item.work}>
+            <div className="mb-4 text-3xl" aria-hidden="true">
+              {item.icon}
             </div>
-          ))}
-        </div>
+            <h3 className="mb-3 font-display text-xl font-semibold text-bone">
+              {item.work}
+            </h3>
+            <p className="text-base leading-7 text-bone/70">{item.result}</p>
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -261,13 +267,13 @@ function Contact() {
   return (
     <section id="iletisim" className="section bg-bone">
       <div className="contact-panel">
-        <h2>Bir ürün fikrin veya web sitesi satışı yapmak istediğin bir hedef kitlen varsa, konuşalım.</h2>
+        <h2>Projen ne? Anlat, 24 saat içinde döneyim.</h2>
         <p>
           WhatsApp numarası eklendiğinde bu buton doğrudan görüşmeye açılacak. Şimdilik
           tüm çağrılar aynı iletişim noktasına bağlı.
         </p>
         <a className="button button-primary" href={WHATSAPP_URL}>
-          WhatsApp&apos;tan teklif al
+          Şimdi yaz, bugün başlayalım
           <ArrowIcon />
         </a>
       </div>
@@ -283,7 +289,7 @@ function App() {
         <Hero />
         <Services />
         <Process />
-        <Ideas />
+        <SocialProof />
         <WhyMe />
         <Contact />
       </main>
