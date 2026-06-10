@@ -50,6 +50,15 @@ body::selection {
     @apply bg-bone text-ink hover:bg-mint;
   }
 
+  .brand-link {
+    @apply inline-flex items-center gap-3 font-display text-lg font-semibold text-bone;
+  }
+
+  .brand-avatar {
+    @apply h-10 w-10 rounded-full border border-mint/45 object-cover shadow-fine;
+    object-position: 50% 36%;
+  }
+
   .section {
     @apply mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28;
   }

@@ -14,9 +14,9 @@ const services = [
     points: ["Ürün fikri", "Görsel yön", "Dosya yapısı", "Satış metni"],
   },
   {
-    title: "Satış odaklı web sitesi yapımı",
-    text: "Web sitesi olmayan işletmeler için hızlı açılan, mobil uyumlu ve net teklif alan landing page veya vitrin sitesi hazırlıyorum.",
-    points: ["Teklif akışı", "Mobil tasarım", "CTA metinleri", "Netlify yayın"],
+    title: "Girişimciler için web sitesi satış sistemi",
+    text: "Web sitesi olmayan işletmeleri sizin için buluyor, satışa uygun aday liste çıkarıyor ve anlaşma geldikten sonra sitelerini biz hazırlıyoruz. Siz sadece satışı yapıyorsunuz.",
+    points: ["İşletme listesi", "Satış açısı", "Site üretimi", "Teslim desteği"],
   },
   {
     title: "Mağaza ve lansman hazırlığı",
@@ -28,13 +28,13 @@ const services = [
 const processSteps = [
   {
     step: "01",
-    title: "Fikri netleştiririz",
-    text: "Ne satmak istediğini, hedef müşteriyi ve kullanılacak platformu kısa bir görüşmeyle belirleriz.",
+    title: "Satılacak modeli netleştiririz",
+    text: "Dijital ürün mü, web sitesi satış modeli mi, hangi kitleye gideceğini kısa bir görüşmeyle belirleriz.",
   },
   {
     step: "02",
-    title: "Ürün veya siteyi üretirim",
-    text: "AI destekli tasarım, metin ve sayfa akışını satış amacına göre hazırlarım.",
+    title: "Ürünü, listeyi veya siteyi üretirim",
+    text: "AI destekli ürün, satış metni, aday işletme listesi veya web sitesi akışını satış amacına göre hazırlarım.",
   },
   {
     step: "03",
@@ -48,7 +48,7 @@ const ideas = [
   "Custom t-shirt grafik paketleri",
   "Notion iş takip şablonları",
   "Etsy ürün açıklamaları",
-  "Küçük işletme landing page",
+  "Web sitesi olmayan işletme listesi",
   "Instagram bio satış sayfası",
 ];
 
@@ -85,7 +85,12 @@ function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink/90 backdrop-blur-xl">
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <a href="#" className="font-display text-lg font-semibold text-bone">
+        <a href="#" className="brand-link">
+          <img
+            src="/assets/alparslan-profile.jpeg"
+            alt="Alparslan Metin profil fotoğrafı"
+            className="brand-avatar"
+          />
           Alparslan Metin
         </a>
         <div className="hidden items-center gap-8 text-sm text-bone/70 md:flex">
@@ -114,9 +119,9 @@ function Hero() {
             Dijital ürününü ve satış siteni AI ile hazır hale getirelim.
           </h1>
           <p className="hero-copy mt-7 text-lg leading-8 text-bone/75 sm:text-xl">
-            Etsy, kendi mağazan veya hizmet verdiğin işletmeler için ürün fikrinden
-            görsel yöne, satış metninden web sitesine kadar tek odak: teklif alan,
-            güven veren, satılabilir bir dijital vitrin.
+            Etsy, kendi mağazan veya web sitesi satışı yapmak istediğin girişimcilik
+            modeli için ürün fikrinden görsel yöne, aday işletme listesinden site
+            teslimine kadar tek odak: satılabilir bir teklif.
           </p>
           <div className="hero-actions mt-9 flex flex-col gap-3 sm:flex-row">
             <a className="button button-primary" href={WHATSAPP_URL}>
@@ -133,8 +138,8 @@ function Hero() {
               <small>Wall art, t-shirt, Notion, Etsy dosyaları</small>
             </div>
             <div className="offer-line">
-              <span>Satış odaklı web sitesi yapımı</span>
-              <small>Mobil uyumlu, hızlı, CTA odaklı vitrinler</small>
+              <span>Girişimciler için web sitesi satışı</span>
+              <small>İşletmeleri bulur, siteyi yaparız; sen satarsın</small>
             </div>
           </div>
         </div>
@@ -210,8 +215,8 @@ function Ideas() {
             <h2>Başlamak için sadece “satılabilir bir fikir” yeterli.</h2>
           </div>
           <p className="max-w-xl text-lg leading-8 text-bone/70">
-            Hangi dosyanın üretileceği, nasıl paketleneceği, görsel dilinin ne olacağı
-            ve müşteriye nasıl anlatılacağı birlikte netleşir.
+            Hangi dosyanın üretileceği, hangi işletmelere teklif götürüleceği,
+            görsel dilin ne olacağı ve müşteriye nasıl anlatılacağı birlikte netleşir.
           </p>
         </div>
         <div className="idea-grid">
@@ -239,12 +244,12 @@ function WhyMe() {
         <div className="space-y-5 text-base leading-8 text-graphite/75">
           <p>
             AI araçlarını sadece hızlı üretim için değil, ürün fikrini konumlandırmak,
-            müşterinin anlayacağı faydayı yazmak ve sayfayı aksiyona bağlamak için
-            kullanıyorum.
+            web sitesi olmayan işletmeleri satışa uygun hale getirmek ve sayfayı
+            aksiyona bağlamak için kullanıyorum.
           </p>
           <p>
-            Sonuç; vitrinde iyi duran, mobilde düzgün açılan ve ziyaretçiye sıradaki
-            adımı net söyleyen bir satış yüzeyi.
+            Sonuç; girişimcinin müşteriye rahatça sunabileceği, vitrinde iyi duran,
+            mobilde düzgün açılan ve sıradaki adımı net söyleyen bir satış yüzeyi.
           </p>
         </div>
       </div>
@@ -256,7 +261,7 @@ function Contact() {
   return (
     <section id="iletisim" className="section bg-bone">
       <div className="contact-panel">
-        <h2>Bir ürün fikrin veya websitesi ihtiyacın varsa, konuşalım.</h2>
+        <h2>Bir ürün fikrin veya web sitesi satışı yapmak istediğin bir hedef kitlen varsa, konuşalım.</h2>
         <p>
           WhatsApp numarası eklendiğinde bu buton doğrudan görüşmeye açılacak. Şimdilik
           tüm çağrılar aynı iletişim noktasına bağlı.
