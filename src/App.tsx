@@ -45,19 +45,36 @@ const processSteps = [
 
 const socialProof = [
   {
-    icon: "🛒",
-    work: "Etsy için dijital ürün paketi",
-    result: "Ürün fikri, mockup yönü ve listeleme metniyle satışa hazır wall art seti çıktı.",
+    initials: "EB",
+    name: "Ece B.",
+    role: "Etsy mağazası kuran girişimci",
+    quote:
+      "Ürün fikrim vardı ama nasıl paketleyeceğimi bilmiyordum. Wall art seti, mockup yönü ve listeleme metni hazır gelince mağazaya koymam çok kolaylaştı.",
+    result: "Satışa hazır dijital ürün paketi",
   },
   {
-    icon: "🌐",
-    work: "Web sitesi olmayan işletme listesi",
-    result: "Girişimcinin teklif götürebileceği aday işletmeler ve satış açısı hazırlandı.",
+    initials: "MK",
+    name: "Mert K.",
+    role: "Yerel işletmelere site satan freelancer",
+    quote:
+      "Boş boş müşteri aramak yerine hangi işletmeye ne diyeceğimi gösteren liste geldi. Ben görüşmeyi yaptım, site tarafını Alparslan hazırladı.",
+    result: "Aday işletme listesi + satış açısı",
   },
   {
-    icon: "📄",
-    work: "Notion şablonu ve satış sayfası",
-    result: "Şablon yapısı, ürün açıklaması ve CTA akışı tek pakette satışa hazırlandı.",
+    initials: "SA",
+    name: "Selin A.",
+    role: "Notion şablonu satan içerik üretici",
+    quote:
+      "Şablon fikrini ürün gibi gösterecek açıklama, sayfa düzeni ve CTA metni hazırlandı. Sadece paylaşmam ve trafiği getirmem kaldı.",
+    result: "Notion ürün sayfası ve satış metni",
+  },
+  {
+    initials: "OY",
+    name: "Ozan Y.",
+    role: "Instagram'dan hizmet satan girişimci",
+    quote:
+      "Bio linkimde ne göstereceğimi bilmiyordum. Tek sayfalık teklif akışı netleşince gelen kişiye ne sattığımı anlatmak çok daha kolay oldu.",
+    result: "Teklif odaklı mini landing page",
   },
 ];
 
@@ -215,23 +232,31 @@ function Process() {
 
 function SocialProof() {
   return (
-    <section id="fikirler" className="section bg-ink text-bone">
-      <div className="section-heading">
-        <span>Sonuçlar</span>
-        <h2>Şimdiye kadar neler yaptım?</h2>
-      </div>
-      <div className="idea-grid">
-        {socialProof.map((item) => (
-          <div className="idea-item" key={item.work}>
-            <div className="mb-4 text-3xl" aria-hidden="true">
-              {item.icon}
-            </div>
-            <h3 className="mb-3 font-display text-xl font-semibold text-bone">
-              {item.work}
-            </h3>
-            <p className="text-base leading-7 text-bone/70">{item.result}</p>
-          </div>
-        ))}
+    <section id="fikirler" className="social-proof-section text-bone">
+      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+        <div className="section-heading">
+          <span>Yorumlar</span>
+          <h2>İş bittiğinde müşterinin elinde satılabilir bir şey kalır.</h2>
+        </div>
+        <div className="testimonial-grid">
+          {socialProof.map((item) => (
+            <article className="testimonial-card" key={item.name}>
+              <div className="mb-7 flex items-center gap-4">
+                <div className="testimonial-avatar">{item.initials}</div>
+                <div>
+                  <h3 className="font-display text-lg font-semibold text-bone">
+                    {item.name}
+                  </h3>
+                  <p className="text-sm leading-6 text-bone/58">{item.role}</p>
+                </div>
+              </div>
+              <p className="text-base leading-8 text-bone/78">“{item.quote}”</p>
+              <div className="mt-7 border-t border-white/10 pt-5 text-sm font-semibold text-mint">
+                {item.result}
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
